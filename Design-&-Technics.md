@@ -29,7 +29,7 @@ The layer-1 maps from a client id to a client, the layer-2 maps from a unique to
 
 # Performance
 
-Formatting the 2-layer hash table is **O(n \* m)** of time complexity, if we do it in statusline refreshing, e.g. a foreground Neovim thread, it can brings user operation blocking, which is actually happens to me. Since I'm developing on a super large git monorepo (much bigger than [linux kernel](https://github.com/torvalds/linux), belongs to the company I'm working for.
+Formatting the 2-layer hash table is **O(n \* m)** of time complexity, if we do it in statusline refreshing, e.g. a foreground Neovim thread, it can brings user operation blocking, which is actually happens to me. Since I'm developing on a super large git monorepo (much bigger than [linux kernel](https://github.com/torvalds/linux)), belongs to the company I'm working for.
 
 There're 3 steps to optimize:
 
