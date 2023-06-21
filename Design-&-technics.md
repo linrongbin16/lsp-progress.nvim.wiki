@@ -25,6 +25,8 @@ Based on this scenario, we have a 2-layer hash table:
 
 ![lsp-progress-data-structure1](https://github.com/linrongbin16/lsp-progress.nvim/assets/6496887/cc882c03-d045-482a-8ddc-9cb45440a223)
 
+The layer-1 maps from a client id to a client, the layer-2 maps from a unique token to a message series.
+
 # Accurate animation
 
 # Performance
