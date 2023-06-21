@@ -23,10 +23,59 @@ One vim buffer (the file you edit) can have multiple lsp cilents, each lsp clien
 
 Based on this scenario, we have a 2-layer hash table:
 
-![lsp-progress-data-structure1](https://github.com/linrongbin16/lsp-progress.nvim/assets/6496887/cc882c03-d045-482a-8ddc-9cb45440a223)
+![lsp-progress1](https://github.com/linrongbin16/lsp-progress.nvim/assets/6496887/02344d8d-1503-48aa-bc35-2db9914e5866)
 
 The layer-1 maps from a client id to a client, the layer-2 maps from a unique token to a message series.
 
-# Accurate animation
-
 # Performance
+
+Formatting the 2-layer hash table is **O(n \* m)** of time complexity, if we do it in statusline refreshing, e.g. a foreground Neovim thread, it can brings user operation blocking, which is actually happens to me. Since I'm developing on a super large git monorepo (much bigger than [linux kernel](https://github.com/torvalds/linux), belongs to the company I'm working for.
+
+There're 3 steps to optimize:
+
+1. Add format cache to both message series layer and client layer:
+   
+   ![lsp-progress2](https://github.com/linrongbin16/lsp-progress.nvim/assets/6496887/3286cb60-2b57-47df-8008-53161587bf6a)
+
+2. Split the **O(n \* m)** calculation on each series update. Every time a series updates, it will:
+  1. On message series level, invokes the `series_format` function to format the messages to the `formatted` cache.
+  2. On client level, invokes the `client_format` function to concatenate multiple message serieses formatted caches to its `formatted` cache.
+
+   Note: the series updating is running in the callback function, e.g. the background Neovim thread, thus it will not block user operation.
+
+3. When statusline refreshing, the `progress` function (running in foreground Neovim thread) invokes the `format` function to concatenate the client level `formatted` caches, which is quite cheap and avoid blocking.
+
+# Customization
+
+There're 3 formatting functions that maximize customizations, from bottoms to tops are:
+
+1. `function series_format(title, message, percentage, done)` - format the message series level data, the returned value will be passed to next level `client_format` function, as one of `series_messages` array parameter. By default the returned string looks like:
+
+   ```
+   formatting isort (100%) - done
+   formatting black (50%)
+   ```
+
+2. `function client_format(client_name, spinner, series_messages)` - format the client level data, the parameter `series_messages` is an array, each of them is returned from `series_format` function, the returned value will be passed to next level `format` function, as one of `client_messages` array parameter. By default the returned string looks like:
+
+   ```
+   [null-ls] ⣷ formatting isort (100%) - done, formatting black (50%)
+   ```
+
+3. `function format(client_messages)` - format the top level data, the parameter `client_messages` is an array, each of them is returned from `client_format` function, the returned value will be passed as the result of `progress` API. By default the returned string looks like:
+
+   ```
+    LSP [null-ls] ⣷ formatting isort (100%) - done, formatting black (50%)
+   ```
+
+Note: there's no such requirement that these formatting functions must returned `string` value, actually you can return anything, e.g. `table`, `array`, `number`. But `nil` value will be ignored and throw away.
+
+# Other enhancements
+
+## Accurate spinning animation
+
+The `$/progress` method doesn't guarantee when to update, but we want an accurate spinning animation, that keeps spinning in a fixed rate. Thus we schedule a background fixed-timeout loop job to update the spin icon (via emitting user event), implement with `vim.defer_fn` API and Lua closure.
+
+## Decay last message
+
+Lsp progress status can be really fast (appear and disappear in an instant), thus people cannot see it clearly. A decay time is set to cache the last message for a while. And during this decay, the animation still needs to keep spinning!
