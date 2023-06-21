@@ -39,8 +39,8 @@ There're 3 steps to optimize:
 
 2. Split the **O(n \* m)** calculation on each series update. Every time a series updates, it will:
 
-   1. On message series level, invokes the `series_format` function to format the messages to the `formatted` cache.
-   2. On client level, invokes the `client_format` function to concatenate multiple message serieses formatted caches to its `formatted` cache.
+   1. On message series level, invokes the `series_format` function to format the messages and save to the `formatted` cache.
+   2. On client level, invokes the `client_format` function to concatenate multiple message serieses formatted caches and save to its `formatted` cache.
 
    Note: the series updating is running in the callback function, e.g. the background Neovim thread, thus it will not block user operation.
 
