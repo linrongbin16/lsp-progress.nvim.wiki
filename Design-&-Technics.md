@@ -69,7 +69,7 @@ There're 3 formatting functions that maximize customizations, from bottoms to to
     LSP [null-ls] ⣷ formatting isort (100%) - done, formatting black (50%)
    ```
 
-Note: there's no such requirement that these formatting functions must returned `string` value, actually you can return anything, e.g. `table`, `array`, `number`. But `nil` value will be ignored and throw away.
+Note: there's no such requirement that these formatting functions have to return `string` value, actually you can return anything, e.g. `table`, `array`, `number`. But `nil` value will be ignored and throw away.
 
 # Other enhancements
 
