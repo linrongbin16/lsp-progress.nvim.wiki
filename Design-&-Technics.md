@@ -10,7 +10,7 @@ Here we use a producer/consumer design pattern:
 
 That's why we provide two APIs:
 
-- `setup`: register the callback function on `$/progress` method.
+- `setup`: register the callback `function(err, msg, ctx)` on `$/progress` method. Every time there is a new message coming, it will be handled in this function.
 - `progress`: get the lsp progress messages.
 
 And one user event:
@@ -29,7 +29,11 @@ The layer-1 maps from a client id to a client, the layer-2 maps from a unique to
 
 # Performance
 
-Formatting the 2-layer hash table is a **O(n \* m)** time complexity calculation, if we do it in statusline refreshing, e.g. a foreground Neovim thread, it can lead to user operation blocking, which is actually happens to me. Since I'm developing on a super large git monorepo (much bigger than [linux kernel](https://github.com/torvalds/linux)), which belongs to the company I'm working for.
+Formatting the 2-layer hash table is a **O(n \* m)** time complexity calculation.
+
+> **n** is the active client count, **m** is the unique token count.
+
+If we format message during statusline refreshing, e.g. a foreground Neovim thread, it can lead to user operation blocking, which actually happened to me. Since I developed in a super large git monorepo (much bigger than [linux kernel](https://github.com/torvalds/linux)), which belongs to the company I'm working for.
 
 There're 3 steps to optimize:
 
@@ -42,13 +46,11 @@ There're 3 steps to optimize:
    1. On message series level, invokes the `series_format` function to format the messages and save to the `formatted` cache.
    2. On client level, invokes the `client_format` function to concatenate multiple message serieses formatted caches and save to its `formatted` cache.
 
-   Note: the series updating is running in the callback function, e.g. the background Neovim thread, thus it will not block user operation.
-
-3. When statusline refreshing, the `progress` function (running in foreground Neovim thread) invokes the `format` function to concatenate the client level `formatted` caches, which is quite cheap and avoid blocking.
+3. When statusline refreshing, the `progress` function invokes the `format` function to concatenate the client level `formatted` caches, which is quite cheap and avoid blocking.
 
 # Customization
 
-There're 3 formatting functions that maximize customizations, from bottoms to tops are:
+There're 3 formatting functions that maximize customizations, from bottoms to tops they are:
 
 1. `function series_format(title, message, percentage, done)` - format the message series level data, the returned value will be passed to next level `client_format` function, as one of `series_messages` array parameter. By default the returned string looks like:
 
