@@ -1,6 +1,7 @@
 Table of contents
 
 - [Client summary](#client-summary)
+- [Split LSP icon from message](#split-lsp-icon-from-message)
 
 # Client summary
 
@@ -41,5 +42,45 @@ return require("lsp-progress").progress({
                 .. table.concat(client_names, " ")
         end
     end,
+})
+```
+
+# Split LSP icon from message
+
+https://github.com/linrongbin16/lsp-progress.nvim/assets/6496887/158bc4bc-31de-41d2-a177-03a5f1eb81c2
+
+setup
+
+```lua
+require("lsp-progress").setup()
+```
+
+progress
+
+```lua
+local function LspIcon()
+    return require("lsp-progress").progress({
+        format = function(messages)
+            return " LSP"
+        end,
+    })
+end
+
+local function LspMessage()
+    return require("lsp-progress").progress({
+        format = function(messages)
+            return #messages > 0 and table.concat(messages, " ") or ""
+        end,
+    })
+end
+
+require("lualine").setup({
+  sections = {
+    lualine_c = {
+      LspIcon,
+      LspMessage,
+    }
+  },
+  ...
 })
 ```
