@@ -1,9 +1,9 @@
 Table of contents
 
-- [Client summary](#client-summary)
+- [Client count & names](#client-count-&-names)
 - [Split LSP icon from message](#split-lsp-icon-from-message)
 
-# Client summary
+# Client count & names
 
 Show active lsp clients count and names.
 
