@@ -5,6 +5,8 @@ Table of contents
 
 # Client summary
 
+Show active lsp clients count and names.
+
 https://github.com/linrongbin16/lsp-progress.nvim/assets/6496887/e925871f-c46d-4dd5-9492-de20d8fb11b3
 
 setup:
@@ -46,6 +48,8 @@ return require("lsp-progress").progress({
 ```
 
 # Split LSP icon from message
+
+Split the ` LSP` part away from lsp messages, and keep ` LSP` always in statusline.
 
 https://github.com/linrongbin16/lsp-progress.nvim/assets/6496887/158bc4bc-31de-41d2-a177-03a5f1eb81c2
 
