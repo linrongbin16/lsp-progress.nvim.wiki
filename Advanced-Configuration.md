@@ -1,6 +1,6 @@
 Table of contents
 
-- [Client count & names](#client-count-&-names)
+- [Client count & names](#client-count--names)
 - [Split LSP icon from message](#split-lsp-icon-from-message)
 
 # Client count & names
