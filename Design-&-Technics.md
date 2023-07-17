@@ -82,3 +82,9 @@ The `$/progress` method doesn't guarantee when to update, but we want an accurat
 ## Decay last message
 
 Lsp progress status can be really fast (appear and disappear in an instant), thus people cannot see it clearly. A decay time is set to cache the last message for a while. And during this decay, the animation still needs to keep spinning!
+
+## Duplicate messages
+
+Again in the super large mono git repository, which contains tens of programming languages (thus I installed even more LSP servers and formatters/linters via mason), using `javascript` and `jsx` (`react`) as fundamental frontend language, `graphql` as communication protocol with backend, `flow` as static type checking. I have seen four duplicated `formatting (100%)` and `diagnostics (100%)` messages show at the same time, turns out they come from the multiple flow-cli background processes, which is quite noisy.
+
+I introduced another hash table (simply map `title+message` to `token`) to detect the duplicates and reduce them.
