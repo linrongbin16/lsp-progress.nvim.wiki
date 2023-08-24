@@ -1,7 +1,7 @@
 Table of contents
 
 - [Client count & names](#client-count--names)
-- [Split LSP icon from message](#split-lsp-icon-from-message)
+- [Permanent LSP icon](#permanent-lsp-icon)
 
 # Client count & names
 
@@ -47,7 +47,7 @@ return require("lsp-progress").progress({
 })
 ```
 
-# Split LSP icon from message
+# Permanent LSP icon
 
 Split the ` LSP` part away from lsp messages, and keep ` LSP` always in statusline.
 
