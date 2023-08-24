@@ -63,14 +63,11 @@ progress
 
 ```lua
 local function LspIcon()
-    return require("lsp-progress").progress({
-        format = function(messages)
-            return " LSP"
-        end,
-    })
+    local active_clients_count = #vim.lsp.get_active_clients()
+    return active_clients_count > 0 and " LSP" or ""
 end
 
-local function LspMessage()
+local function LspStatus()
     return require("lsp-progress").progress({
         format = function(messages)
             return #messages > 0 and table.concat(messages, " ") or ""
@@ -80,9 +77,10 @@ end
 
 require("lualine").setup({
   sections = {
+    ...
     lualine_c = {
       LspIcon,
-      LspMessage,
+      LspStatus,
     }
   },
   ...
