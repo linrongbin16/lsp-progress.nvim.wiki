@@ -92,7 +92,7 @@ require("lualine").setup({
 
 Show green check on lsp message complete, just like [fidget.nvim](https://github.com/j-hui/fidget.nvim) style.
 
-> Ideas from @ryanmsnyder, see: https://github.com/linrongbin16/lsp-progress.nvim/discussions/59.
+Credit: [@ryanmsnyder](https://github.com/ryanmsnyder), see: https://github.com/linrongbin16/lsp-progress.nvim/discussions/59.
 
 https://github.com/linrongbin16/lsp-progress.nvim/assets/6496887/fd60e24a-d31a-4d2a-8ec5-032c61e5701a
 
