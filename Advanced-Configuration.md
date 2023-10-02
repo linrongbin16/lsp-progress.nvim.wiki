@@ -11,11 +11,13 @@ Show active lsp clients count and names.
 https://github.com/linrongbin16/lsp-progress.nvim/assets/6496887/e925871f-c46d-4dd5-9492-de20d8fb11b3
 
 setup:
+
 ```lua
 require("lsp-progress").setup()
 ```
 
 progress:
+
 ```lua
 return require("lsp-progress").progress({
     format = function(messages)
@@ -187,3 +189,4 @@ vim.api.nvim_create_autocmd("User LspProgressStatusUpdated", {
     callback = require("lualine").refresh,
 })
 ```
+
