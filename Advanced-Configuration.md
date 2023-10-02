@@ -195,7 +195,7 @@ vim.api.nvim_create_autocmd("User LspProgressStatusUpdated", {
 
 Put lsp progress messages on the right side.
 
-Credit: [@daephx](https://github.com/daephx)
+Credit: [@daephx](https://github.com/daephx), see: https://github.com/linrongbin16/lsp-progress.nvim/issues/25#issuecomment-1742078478.
 
 https://github.com/linrongbin16/lsp-progress.nvim/assets/6496887/fb72ead8-857b-4511-9c30-979131fe5082
 
