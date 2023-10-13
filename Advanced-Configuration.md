@@ -91,7 +91,7 @@ require("lualine").setup({
 })
 ```
 
-# Show green check on message complete
+# Green check on message complete
 
 Show green check on lsp message complete, just like [fidget.nvim](https://github.com/j-hui/fidget.nvim) style.
 
