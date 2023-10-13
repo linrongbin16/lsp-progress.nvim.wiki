@@ -9,7 +9,7 @@ Table of contents
 
 Show active lsp clients count and names.
 
-https://github.com/linrongbin16/lsp-progress.nvim/assets/6496887/e925871f-c46d-4dd5-9492-de20d8fb11b3
+https://github.com/linrongbin16/lsp-progress.nvim/assets/6496887/73897c6b-2bb7-4103-b3c2-fd413e6b0d9b
 
 setup:
 
