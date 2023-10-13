@@ -2,8 +2,8 @@ Table of contents
 
 - [Client count & names](#client-count--names)
 - [Permanent LSP icon](#permanent-lsp-icon)
-- [Show green check on message complete](#show-green-check-on-message-complete)
-- [Progress messages on the right side](#progress-messages-on-the-right-side)
+- [Green check on message complete](#green-check-on-message-complete)
+- [Progress on the right side](#progress-on-the-right-side)
 
 # Client count & names
 
@@ -191,13 +191,13 @@ vim.api.nvim_create_autocmd("User LspProgressStatusUpdated", {
 })
 ```
 
-# Progress messages on the right side
+# Progress on the right side
 
 Put lsp progress messages on the right side.
 
 Credit: [@daephx](https://github.com/daephx), see: https://github.com/linrongbin16/lsp-progress.nvim/issues/25#issuecomment-1742078478.
 
-https://github.com/linrongbin16/lsp-progress.nvim/assets/6496887/fb72ead8-857b-4511-9c30-979131fe5082
+https://github.com/linrongbin16/lsp-progress.nvim/assets/6496887/cc6fbc56-cb17-496a-9bf0-dc1c87d10413
 
 > Windows 10 x86_64, Neovim v0.9.2
 
