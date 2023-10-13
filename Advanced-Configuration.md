@@ -51,11 +51,11 @@ return require("lsp-progress").progress({
 })
 ```
 
-# Permanent LSP icon
+# Split permanent LSP icon
 
 Split the ` LSP` part away from lsp messages, and keep ` LSP` always in statusline.
 
-https://github.com/linrongbin16/lsp-progress.nvim/assets/6496887/158bc4bc-31de-41d2-a177-03a5f1eb81c2
+https://github.com/linrongbin16/lsp-progress.nvim/assets/6496887/ffe5c0aa-5253-4c5a-815b-d67b1aba3c4a
 
 setup
 
