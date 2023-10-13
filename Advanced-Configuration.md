@@ -97,7 +97,7 @@ Show green check on lsp message complete, just like [fidget.nvim](https://github
 
 Credit: [@ryanmsnyder](https://github.com/ryanmsnyder), see: https://github.com/linrongbin16/lsp-progress.nvim/discussions/59.
 
-https://github.com/linrongbin16/lsp-progress.nvim/assets/6496887/fd60e24a-d31a-4d2a-8ec5-032c61e5701a
+https://github.com/linrongbin16/lsp-progress.nvim/assets/6496887/486e6ddf-6349-40c6-8643-04afb0fe61a3
 
 setup:
 
