@@ -1,4 +1,3 @@
-Table of contents
 
 - [Client count & names](#client-count--names)
 - [Permanent LSP icon](#permanent-lsp-icon)
