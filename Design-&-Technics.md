@@ -43,7 +43,7 @@ There're 3 steps to optimize:
 
 2. Split the **O(n \* m)** calculation on each series update. Every time a series updates, it will:
 
-   1. On message series level, invokes the `series_format` function to format the messages and save to the `formatted` cache.
+   1. On message series level, invokes the `series_format` function to format the messages and save to its `formatted` cache.
    2. On client level, invokes the `client_format` function to concatenate multiple message serieses formatted caches and save to its `formatted` cache.
 
 3. When statusline refreshing, the `progress` function invokes the `format` function to concatenate the client level `formatted` caches, which is quite cheap and avoid blocking.
@@ -52,20 +52,20 @@ There're 3 steps to optimize:
 
 There're 3 formatting functions that maximize customizations, from bottoms to tops they are:
 
-1. `function series_format(title, message, percentage, done)` - format the message series level data, the returned value will be passed to next level `client_format` function, as one of `series_messages` array parameter. By default the returned string looks like:
+1. `series_format(title, message, percentage, done)` - format the message series level data, the returned value will be passed to next level `client_format` function, as one of `series_messages` array parameter. By default the returned string looks like:
 
    ```
    formatting isort (100%) - done
    formatting black (50%)
    ```
 
-2. `function client_format(client_name, spinner, series_messages)` - format the client level data, the parameter `series_messages` is an array, each of them is returned from `series_format` function, the returned value will be passed to next level `format` function, as one of `client_messages` array parameter. By default the returned string looks like:
+2. `client_format(client_name, spinner, series_messages)` - format the client level data, the parameter `series_messages` is an array, each of them is returned from `series_format` function, the returned value will be passed to next level `format` function, as one of `client_messages` array parameter. By default the returned string looks like:
 
    ```
    [null-ls] ⣷ formatting isort (100%) - done, formatting black (50%)
    ```
 
-3. `function format(client_messages)` - format the top level data, the parameter `client_messages` is an array, each of them is returned from `client_format` function, the returned value will be passed as the result of `progress` API. By default the returned string looks like:
+3. `format(client_messages)` - format the top level data, the parameter `client_messages` is an array, each of them is returned from `client_format` function, the returned value will be passed as the result of `progress` API. By default the returned string looks like:
 
    ```
     LSP [null-ls] ⣷ formatting isort (100%) - done, formatting black (50%)
