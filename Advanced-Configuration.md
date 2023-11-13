@@ -1,13 +1,12 @@
 
 - [Always show LSP client names](#always-show-lsp-client-names)
 - [Client count & names](#client-count--names)
-- [Permanent LSP icon](#permanent-lsp-icon)
 - [Green check on message complete](#green-check-on-message-complete)
 - [Progress on the right side](#progress-on-the-right-side)
 
 # Always show LSP client names
 
-https://github.com/linrongbin16/lsp-progress.nvim/assets/6496887/4bf9cf48-675c-495d-b2eb-b46e81abb4b8
+https://github.com/linrongbin16/lsp-progress.nvim/assets/6496887/7b959db9-f088-4879-b4c6-152f07a1955d
 
 ```lua
 require("lsp-progress").setup({
@@ -108,46 +107,6 @@ return require("lsp-progress").progress({
                 .. table.concat(client_names, " ")
         end
     end,
-})
-```
-
-# Split permanent LSP icon
-
-Split the ` LSP` part away from lsp messages, and keep ` LSP` always in statusline.
-
-https://github.com/linrongbin16/lsp-progress.nvim/assets/6496887/ffe5c0aa-5253-4c5a-815b-d67b1aba3c4a
-
-setup
-
-```lua
-require("lsp-progress").setup()
-```
-
-progress
-
-```lua
-local function LspIcon()
-    local active_clients_count = #vim.lsp.get_active_clients()
-    return active_clients_count > 0 and " LSP" or ""
-end
-
-local function LspStatus()
-    return require("lsp-progress").progress({
-        format = function(messages)
-            return #messages > 0 and table.concat(messages, " ") or ""
-        end,
-    })
-end
-
-require("lualine").setup({
-  sections = {
-    ...
-    lualine_c = {
-      LspIcon,
-      LspStatus,
-    }
-  },
-  ...
 })
 ```
 
