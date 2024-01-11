@@ -1,11 +1,11 @@
 # The [$/progress](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#progress) method
 
-This plugin registers the `$/progress` method into Neovim's [vim.lsp.handlers](https://neovim.io/doc/user/lsp.html#vim.lsp.handlers) table (or use the 'LspProgress' event for Neovim v0.10+),
+This plugin registers the `$/progress` method into Neovim's [vim.lsp.handlers](https://neovim.io/doc/user/lsp.html#vim.lsp.handlers) table (or use the `LspProgress` event for Neovim v0.10+),
 once there's any lsp progress messages, the registered callback function will be invoked.
 
 Here we use the producer/consumer design pattern:
 
-- Producer: callback function registered on `$/progress` method. It receives lsp progress messages and saves in plugin context, then produces user event.
+- Producer: callback function registered on `$/progress` method (or `LspProgress` event). It receives lsp progress messages and saves in plugin context, then produces user event.
 - Consumer: auto command listens to the user event, and get the lsp progress messages, then print to ui component, e.g. statusline.
 
 That's why we provide two APIs:
