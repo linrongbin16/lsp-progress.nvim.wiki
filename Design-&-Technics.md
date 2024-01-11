@@ -52,26 +52,76 @@ There're 3 steps to optimize:
 
 There're 3 formatting functions that maximize customizations, from bottoms to tops they are:
 
-1. `series_format(title, message, percentage, done)` - format the message series level data, the returned value will be passed to next level `client_format` function, as one of `series_messages` array parameter. By default the returned string looks like:
+## `series_format`
 
-   ```
-   formatting isort (100%) - done
-   formatting black (50%)
-   ```
+```lua
+--- @param title string?
+---     Message title.
+--- @param message string?
+---     Message body.
+--- @param percentage integer?
+---     Progress in percentage numbers: 0-100.
+--- @param done boolean
+---     Indicate whether this series is the last one in progress.
+--- @return lsp_progress.SeriesFormatResult 
+---     The returned value will be passed to function `client_format` as
+---     one of the `series_messages` array, or ignored if return nil.
+series_format = function(title, message, percentage, done)
+```
 
-2. `client_format(client_name, spinner, series_messages)` - format the client level data, the parameter `series_messages` is an array, each of them is returned from `series_format` function, the returned value will be passed to next level `format` function, as one of `client_messages` array parameter. By default the returned string looks like:
+Format the message series level data, the returned value will be passed to next level `client_format` function, as one of `series_messages` array parameter.
 
-   ```
-   [null-ls] ⣷ formatting isort (100%) - done, formatting black (50%)
-   ```
+By default the returned string looks like:
 
-3. `format(client_messages)` - format the top level data, the parameter `client_messages` is an array, each of them is returned from `client_format` function, the returned value will be passed as the result of `progress` API. By default the returned string looks like:
+```
+formatting isort (100%) - done
+formatting black (50%)
+```
 
-   ```
-    LSP [null-ls] ⣷ formatting isort (100%) - done, formatting black (50%)
-   ```
+## `client_format`
 
-Note: there's no such requirement that these formatting functions have to return `string` value, actually you can return anything, e.g. `table`, `array`, `number`. But `nil` value will be ignored and throw away.
+```lua
+--- @param client_name string
+---     Client name.
+--- @param spinner string
+---     Spinner icon.
+--- @param series_messages string[]|table[]
+---     Messages array.
+--- @return lsp_progress.ClientFormatResult
+---     The returned value will be passed to function `format` as one of the
+---     `client_messages` array, or ignored if return nil.
+client_format = function(client_name, spinner, series_messages)
+```
+
+Format the client level data, the parameter `series_messages` is an array, each of them is returned from `series_format` function, the returned value will be passed to next level `format` function, as one of `client_messages` array parameter.
+
+By default the returned string looks like:
+
+```
+[null-ls] ⣷ formatting isort (100%) - done, formatting black (50%)
+```
+
+## `format`
+
+```lua
+--- @param client_messages string[]|table[]
+---     Client messages array.
+--- @return string
+---     The returned value will be returned as the result of `progress` API.
+format = function(client_messages)
+```
+
+Format the top level data, the parameter `client_messages` is an array, each of them is returned from `client_format` function, the returned value will be passed as the result of `progress` API.
+
+By default the returned string looks like:
+
+```
+ LSP [null-ls] ⣷ formatting isort (100%) - done, formatting black (50%)
+```
+
+> [!NOTE]
+>
+> There's no such requirement that these formatting functions have to return `string` value, actually you can return anything, e.g. `table`, `array`, `number`. But `nil` value will be ignored and throw away.
 
 # Other enhancements
 
