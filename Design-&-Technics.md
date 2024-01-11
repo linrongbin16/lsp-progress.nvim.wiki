@@ -10,7 +10,7 @@ Here we use the producer/consumer design pattern:
 
 That's why we provide two APIs:
 
-- `setup`: register the callback `function(err, msg, ctx)` on `$/progress` method.
+- `setup`: register the callback `function(err, msg, ctx)` on `$/progress` method (or `LspProgress` event).
 - `progress`: get the lsp progress messages.
 
 And one user event:
