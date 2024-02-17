@@ -41,7 +41,7 @@ There're 3 steps to optimize:
    
    ![lsp-progress2](https://github.com/linrongbin16/lsp-progress.nvim/assets/6496887/3286cb60-2b57-47df-8008-53161587bf6a)
 
-2. Split the **O(n \* m)** calculation on each series update. Every time a series updates, it will:
+2. Split the **O(N \* M)** calculation on each series update. Every time a series updates, it will:
 
    1. On message series level, invokes the `series_format` function to format the messages and save to its `formatted` cache.
    2. On client level, invokes the `client_format` function to concatenate multiple message serieses formatted caches and save to its `formatted` cache.
