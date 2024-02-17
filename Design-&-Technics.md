@@ -29,9 +29,9 @@ The layer-1 maps from a client id to a client, the layer-2 maps from a unique to
 
 # Performance
 
-Formatting the 2-layer hash table is a **O(n \* m)** time complexity calculation.
+Formatting the 2-layer hash table is a **O(N \* M)** time complexity calculation.
 
-> **n** is the active client count, **m** is the unique token count.
+> **N** is the active client count, **M** is the unique token count.
 
 If we format message during statusline refreshing, it can lead to user operation blocking, which actually happened to me. Since I have installed over 10+ lsp servers for the super large git monorepo (much bigger than [linux kernel](https://github.com/torvalds/linux)), which belongs to the company I'm working for, which contains over 10+ programming languages.
 
